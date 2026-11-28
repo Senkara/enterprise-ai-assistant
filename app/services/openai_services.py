@@ -14,3 +14,14 @@ def generate_openai_response(messages, model):
     )
 
     return response.choices[0].message.content
+def stream_openai_response(messages,model):
+    stream=client.chat.completions.create(
+        model=model,
+        messages=messages,
+        stream=True
+    )
+    for chunk in stream:
+        if chunk.choices:
+            content=chunk.choices[0].delta.content
+            if content:
+                yield content

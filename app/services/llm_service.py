@@ -1,15 +1,13 @@
-import os
-from dotenv import load_dotenv
-from openai import OpenAI
+from app.services.openai_services import generate_openai_response
+from app.services.anthropic_service import generate_anthropic_response
 
-load_dotenv()
 
-client=OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+def generate_response(messages, model, provider="openai"):
+    if provider == "openai":
+        return generate_openai_response(messages, model)
 
-def generate_response(messages,model):
-    response=client.chat.completions.create(
-        model=model,
-        messages=messages
-    )
-    return response.choices[0].message.content
+    elif provider == "anthropic":
+        return generate_anthropic_response(messages, model)
 
+    else:
+        raise ValueError("Unsupported provider")
